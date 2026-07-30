@@ -1,0 +1,298 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a href="#top" class="nav-brand">
+      <span class="nav-brand-mark">&gt;_</span>
+      <span class="nav-brand-name">{{ site_profile.name|default:"Vikhyaat Vias" }}</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      {% if site_profile.resume_file %}
+        <a href="{{ site_profile.resume_file.url }}" class="btn btn-ghost btn-sm" download>Résumé</a>
+      {% endif %}
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" type="button">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+      <button class="nav-burger" id="navBurger" aria-label="Open menu" type="button"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <canvas id="networkCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="cell-label">In [01]: <span class="cell-comment"># load_profile()</span></p>
+      <h1 class="hero-title">
+        Hi, I'm <span class="text-accent">{{ site_profile.name|default:"Vikhyaat Vias" }}</span>
+      </h1>
+      <p class="hero-role">{{ site_profile.role }}</p>
+      <p class="hero-tagline">{{ site_profile.tagline }}</p>
+
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+
+      <div class="hero-meta">
+        {% if site_profile.location %}
+        <span class="meta-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          {{ site_profile.location }}
+        </span>
+        {% endif %}
+        <span class="meta-chip meta-chip--status">
+          <span class="status-dot"></span> Open to entry-level AI/ML roles
+        </span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="tilt-card" id="tiltCard">
+        <div class="tilt-card-inner">
+          {% if site_profile.photo %}
+            <img src="{{ site_profile.photo.url }}" alt="{{ site_profile.name }}" class="tilt-photo">
+          {% else %}
+            <img src="{% static 'images/profile.png' %}" alt="{{ site_profile.name|default:'Vikhyaat Vias' }}" class="tilt-photo">
+          {% endif %}
+          <div class="tilt-card-glow"></div>
+          <div class="tilt-card-tag">
+            <span class="cell-label" style="margin:0;">Out [01]</span>
+            <span>{{ site_profile.role|default:"AI/ML Enthusiast" }}</span>
+          </div>
+        </div>
+        <div class="tilt-card-shadow"></div>
+      </div>
+      <div class="orbit-chip orbit-chip--1">Python</div>
+      <div class="orbit-chip orbit-chip--2">NumPy</div>
+      <div class="orbit-chip orbit-chip--3">Scikit-learn</div>
+      <div class="orbit-chip orbit-chip--4">Django</div>
+    </div>
+  </div>
+
+  <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </a>
+</section>
+
+<main>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <p class="cell-label">In [02]: <span class="cell-comment"># about_me()</span></p>
+    <h2 class="section-title">About</h2>
+    <div class="about-grid">
+      <p class="about-text reveal">{{ site_profile.about }}</p>
+      <div class="about-stats reveal">
+        <div class="stat-card">
+          <span class="stat-num">7.0</span>
+          <span class="stat-label">CGPA — BCA</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">AI/ML</span>
+          <span class="stat-label">MCA Specialization</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">2026</span>
+          <span class="stat-label">Graduating Cohort</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="section section--alt" id="skills">
+  <div class="section-inner">
+    <p class="cell-label">In [03]: <span class="cell-comment"># list_skills()</span></p>
+    <h2 class="section-title">Skills</h2>
+
+    <div class="skills-grid">
+      {% for category in skill_categories %}
+      <div class="skill-card reveal">
+        <h3 class="skill-card-title">{{ category.name }}</h3>
+        <div class="skill-tags">
+          {% for skill in category.skills.all %}
+          <span class="skill-tag skill-tag--{% cycle 'blue' 'orange' %}">{{ skill.name }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      {% empty %}
+      <p class="empty-note">Skills will show up here once added from the admin panel.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="section" id="projects">
+  <div class="section-inner">
+    <p class="cell-label">In [04]: <span class="cell-comment"># load_projects()</span></p>
+    <h2 class="section-title">Projects</h2>
+
+    {% if projects %}
+    <div class="projects-grid">
+      {% for project in projects %}
+      <article class="project-card reveal">
+        {% if project.image %}
+        <div class="project-card-media">
+          <img src="{{ project.image.url }}" alt="{{ project.title }}">
+        </div>
+        {% endif %}
+        <div class="project-card-body">
+          <h3>{{ project.title }}</h3>
+          <p>{{ project.short_description }}</p>
+          {% if project.feature_list %}
+          <ul class="project-features">
+            {% for feature in project.feature_list %}
+            <li>{{ feature }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+          <div class="skill-tags">
+            {% for tech in project.tech_list %}
+            <span class="skill-tag skill-tag--{% cycle 'blue' 'orange' %}">{{ tech }}</span>
+            {% endfor %}
+          </div>
+          <div class="project-links">
+            {% if project.github_url %}<a href="{{ project.github_url }}" target="_blank" rel="noopener">GitHub →</a>{% endif %}
+            {% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" rel="noopener">Live Demo →</a>{% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state reveal">
+      <div class="empty-state-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/><path d="M9 15l2 2 4-4"/></svg>
+      </div>
+      <h3>No projects published yet</h3>
+      <p>
+        This space is ready for your first build. Open <code>/admin/</code>,
+        add a <strong>Project</strong> — title, tech stack, GitHub link, screenshot —
+        and it will appear here automatically. No code changes needed.
+      </p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- ============ JOURNEY: EDUCATION + CERTIFICATIONS ============ -->
+<section class="section section--alt" id="journey">
+  <div class="section-inner">
+    <p class="cell-label">In [05]: <span class="cell-comment"># education_and_certifications()</span></p>
+    <h2 class="section-title">Journey</h2>
+
+    <div class="journey-grid">
+      <div class="journey-col reveal">
+        <h3 class="journey-col-title">Education</h3>
+        <ul class="timeline">
+          {% for edu in education %}
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-duration">{{ edu.duration }}</span>
+              <h4>{{ edu.degree }}</h4>
+              <p>{{ edu.institution }}{% if edu.detail %} · {{ edu.detail }}{% endif %}</p>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="journey-col reveal">
+        <h3 class="journey-col-title">Certifications</h3>
+        <ul class="timeline">
+          {% for cert in certifications %}
+          <li class="timeline-item">
+            <div class="timeline-dot {% if cert.in_progress %}timeline-dot--pending{% endif %}"></div>
+            <div class="timeline-content">
+              <span class="timeline-duration">{{ cert.date_earned }}</span>
+              <h4>
+                {% if cert.url %}<a href="{{ cert.url }}" target="_blank" rel="noopener">{{ cert.title }}</a>{% else %}{{ cert.title }}{% endif %}
+              </h4>
+              <p>{{ cert.issuer }}</p>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="section-inner">
+    <p class="cell-label">In [06]: <span class="cell-comment"># get_in_touch()</span></p>
+    <h2 class="section-title">Contact</h2>
+
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <p>Have a role, project, or question in mind? My inbox is open.</p>
+        <ul class="contact-list">
+          {% if site_profile.email %}
+          <li><a href="mailto:{{ site_profile.email }}">{{ site_profile.email }}</a></li>
+          {% endif %}
+          {% if site_profile.phone %}
+          <li>{{ site_profile.phone }}</li>
+          {% endif %}
+          {% if site_profile.location %}
+          <li>{{ site_profile.location }}</li>
+          {% endif %}
+        </ul>
+        <div class="social-links">
+          {% if site_profile.github_url %}<a href="{{ site_profile.github_url }}" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>{% endif %}
+          {% if site_profile.linkedin_url %}<a href="{{ site_profile.linkedin_url }}" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>{% endif %}
+          {% if site_profile.kaggle_url %}<a href="{{ site_profile.kaggle_url }}" target="_blank" rel="noopener" aria-label="Kaggle">Kaggle</a>{% endif %}
+        </div>
+      </div>
+
+      <form class="contact-form reveal" action="{% url 'contact_submit' %}" method="post">
+        {% csrf_token %}
+        {% if messages %}
+          {% for message in messages %}
+          <div class="form-message form-message--{{ message.tags }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+        <div class="form-row">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-row">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p>Designed &amp; built by {{ site_profile.name|default:"Vikhyaat Vias" }} · {% now "Y" %}</p>
+</footer>
+
+{% endblock %}

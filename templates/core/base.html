@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ site_profile.name|default:"Vikhyaat Vias" }} — {{ site_profile.role|default:"AI/ML Portfolio" }}</title>
+<meta name="description" content="{{ site_profile.tagline }}">
+
+<!-- Theme is applied before paint to avoid a flash of the wrong theme -->
+<script>
+  (function () {
+    var saved = localStorage.getItem('vv-theme');
+    if (saved === 'light' || saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', saved);
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+{% block content %}{% endblock %}
+<script src="{% static 'js/main.js' %}" defer></script>
+</body>
+</html>
